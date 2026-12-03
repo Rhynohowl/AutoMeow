@@ -37,6 +37,7 @@ repositories {
     maven { url = "https://maven.gnomecraft.net/releases" } // Mod Menu
     maven { url = "https://maven.teamresourceful.com/repository/maven-public/" } // Meowdding :3
     maven { url = "https://maven.notenoughupdates.org/releases/" }
+    maven { url = "https://repo.polyfrost.org/releases/" }
 }
 
 dependencies {
@@ -57,6 +58,7 @@ dependencies {
     compileOnly "org.jetbrains.kotlin:kotlin-stdlib:${project.property('deps.kotlin_stdlib')}"
     shadowModImpl "org.notenoughupdates.moulconfig:modern-${project.minecraft_version}:${project.property('deps.moulconfig')}"
     runtimeOnly "net.fabricmc:fabric-language-kotlin:${project.property('deps.fabric_language_kotlin')}"
+    compileOnly "org.polyfrost.oneconfig:mod-toggles:${project.property('deps.oneconfig_toggles')}"
 }
 
 processResources {
