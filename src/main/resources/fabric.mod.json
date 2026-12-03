@@ -8,7 +8,8 @@
   "environment": "client",
   "entrypoints": {
     "client": ["org.rhynohowl.automeow.client.AutomeowClient"],
-    "modmenu": ["org.rhynohowl.automeow.client.config.AutomeowModMenu"]
+    "modmenu": ["org.rhynohowl.automeow.client.config.AutomeowModMenu"],
+    "oneconfig:toggle": ["org.rhynohowl.automeow.client.compatibility.OneConfigToggle"]
   },
   "icon": "assets/automeow/icon.png",
   "accessWidener": "${access_widener}",
