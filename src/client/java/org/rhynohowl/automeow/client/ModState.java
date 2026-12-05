@@ -115,7 +115,8 @@ public final class ModState {
             "awruf",
             "yip",
             "yap",
-            "squeak"
+            "squeak",
+            "rawr"
     );
 
     public static void incrementReplyCount() {
