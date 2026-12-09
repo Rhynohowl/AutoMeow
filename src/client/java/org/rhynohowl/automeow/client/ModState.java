@@ -149,8 +149,8 @@ public final class ModState {
     public static final List<String> DEFAULT_CUSTOM_REPLIES = List.of("meow", "mrrp", "mrow", "nya");
     public static volatile List<String> CUSTOM_REPLIES = DEFAULT_CUSTOM_REPLIES;
 
-    public static final int RECENT_MESSAGES_REMEMBERED = 3;
-    public static final int MIN_CUSTOM_REPLIES = RECENT_MESSAGES_REMEMBERED + 1;
+    public static final int RECENT_MESSAGES_REMEMBERED = 5;
+    public static final int MIN_CUSTOM_REPLIES = 4;
     private static final java.util.ArrayDeque<String> RECENT_SENT_MESSAGES = new java.util.ArrayDeque<>();
 
     public static void setReplyMode(String mode) {
@@ -211,18 +211,21 @@ public final class ModState {
         return List.copyOf(RECENT_SENT_MESSAGES);
     }
 
-    private static boolean sentRecently(String text) {
-        for (String sent : recentSentMessages()) {
-            if (sent.equalsIgnoreCase(text.trim())) return true;
+    private static boolean sentRecently(String text, int howMany) {
+        List<String> recent = recentSentMessages();
+        for (int i = 0; i < Math.min(howMany, recent.size()); i++) {
+            if (recent.get(i).equalsIgnoreCase(text.trim())) return true;
         }
         return false;
     }
 
     public static String pickReply(String suffix) {
         if (!isRandomReplyMode()) return REPLY_TEXT;
+        List<String> pool = replyPool();
+        int remembered = Math.min(RECENT_MESSAGES_REMEMBERED, pool.size() - 1);
         List<String> options = new ArrayList<>();
-        for (String reply : replyPool()) {
-            if (!sentRecently(reply + suffix)) options.add(reply);
+        for (String reply : pool) {
+            if (!sentRecently(reply + suffix, remembered)) options.add(reply);
         }
         if (options.isEmpty()) return null;
         return options.get(ThreadLocalRandom.current().nextInt(options.size()));

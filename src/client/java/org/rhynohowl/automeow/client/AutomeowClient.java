@@ -24,7 +24,7 @@ public class AutomeowClient implements ClientModInitializer {
     private static String lastWhisperFrom = null;
 
     // Match whole word "meow" (not case-sensitive)
-    private static final Pattern MEOW = Pattern.compile("(^|\\W)(?:m+e+o+w+s*|m+rr+p+s*|m+r+o+w+s*|m+r+a+o+w+s*|m+e+w+s*|m+a+ m+o+w+s*|n+y+a+~*s*|p+u+rr+s*|b+a+r+k+s*|w+oo+f+s*|w+r*u+ff+s*|g+rr+s*|a+r+f+s*|a+w+o+s*|a+w+r+u*f+s*|s+q+u+e+a+k+s*|y+i+p+s*|paws at you|r+a+w+r+s*)(\\W|$)", Pattern.CASE_INSENSITIVE);
+    private static final Pattern MEOW = Pattern.compile("(^|\\W)(?:m+e+o+w+s*|m+rr+p+s*|m+r+o+w+s*|m+r+a+o+w+s*|m+e+w+s*|m+a+ m+o+w+s*|n+y+a+~*s*|p+u+rr+s*|b+a+r+k+s*|w+oo+f+s*|w*r+u+ff+s*|g+rr+s*|a+r+f+s*|a+w+o+s*|a+w+r+u*f+s*|s+q+u+e+a+k+s*|y+i+p+s*|paws at you|r+a+w+r+s*)(\\W|$)", Pattern.CASE_INSENSITIVE);
 
     private static final Pattern SENDER_PREFIX = Pattern.compile("^[^:]*[A-Za-z0-9_]{3,16}\\s*\\S*\\s*:");
 
@@ -303,6 +303,12 @@ public class AutomeowClient implements ClientModInitializer {
             if (found != null) lastWhisperFrom = found;
         }
 
+        long waitLeft = ReplyLimiter.waitLeft(ch, now);
+        if (waitLeft > 0) {
+            ChatUtil.debug("blocked: reply limit (" + waitLeft + "ms left, chan=" + ch + ")");
+            return;
+        }
+
         ChatUtil.debug("TRIGGER: chan=" + ch + " raw='" + raw + "'");
 
         String face = ModState.APPEND_FACE.get() ? " :3" : "";
@@ -331,6 +337,7 @@ public class AutomeowClient implements ClientModInitializer {
             ModState.startTimer();
             ModState.rememberSent(out);
             ModState.runAutoSend(() -> mc.player.connection.sendCommand(cmd));
+            ReplyLimiter.recordReply(ch, now);
 
             CatCue.triggerCatCueAt(mc.player);
             ModState.incrementReplyCount();
@@ -362,6 +369,7 @@ public class AutomeowClient implements ClientModInitializer {
                         if (mc.player != null) {
                             ModState.rememberSent(out);
                             ModState.runAutoSend(() -> mc.player.connection.sendCommand(cmd));
+                            ReplyLimiter.recordReply(finalCh, System.currentTimeMillis());
                             CatCue.triggerCatCueAt(mc.player);
                             ModState.incrementReplyCount();
                             if (finalCh != HpChannel.PARTY) ModState.counter(finalCh).set(0);
@@ -375,6 +383,7 @@ public class AutomeowClient implements ClientModInitializer {
             ModState.manualSendPending.set(false);
             ModState.rememberSent(out);
             ModState.runAutoSend(() -> mc.player.connection.sendChat(out));
+            ReplyLimiter.recordReply(ch, now);
         }
 
         CatCue.triggerCatCueAt(mc.player);
