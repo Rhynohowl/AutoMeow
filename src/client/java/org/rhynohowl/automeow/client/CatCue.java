@@ -20,8 +20,14 @@ public final class CatCue {
             var random = mc.level.getRandom();
             float vol = clampf(jitterAround(ModConfig.CONFIG.baseVolume, ModConfig.CONFIG.volumeJitter, random), 0.0f, 2.0f);
             float pitch = clampf(jitterAround(ModConfig.CONFIG.basePitch, ModConfig.CONFIG.pitchJitter, random), 0.5f, 2.0f);
+            // 26.4 made cat sound entries optional
+            //? if >=26.4 {
+            /*SoundEvents.CAT_SOUNDS.get(net.minecraft.world.entity.animal.feline.CatSoundVariants.SoundSet.CLASSIC).adultSounds().ambientSound().ifPresent(sound ->
+                    mc.level.playLocalSound(target.getX(), target.getY(), target.getZ(), sound.value(), SoundSource.PLAYERS, vol, pitch, false));
+            *///?} else {
             mc.level.playLocalSound(target.getX(), target.getY(), target.getZ(),
                     SoundEvents.CAT_SOUNDS.get(net.minecraft.world.entity.animal.feline.CatSoundVariants.SoundSet.CLASSIC).adultSounds().ambientSound().value(), SoundSource.PLAYERS, vol, pitch, false);
+            //?}
         }
 
         if (ModState.HEARTS_EFFECT.get()) {

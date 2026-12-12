@@ -1,5 +1,5 @@
 plugins {
-    id("net.fabricmc.fabric-loom") version '1.16.3' apply false
+    id("net.fabricmc.fabric-loom") version '1.20.2' apply false
     id("com.gradleup.shadow") version '9.6.1' apply false
 }
 
@@ -10,7 +10,9 @@ group = project.findProperty("maven_group") ?:"org.rhynohowl"
 apply plugin: 'net.fabricmc.fabric-loom'
 apply plugin: 'com.gradleup.shadow'
 
-def accessWidenerFile = ["26.1", "26.2"].contains(project.minecraft_version) ? "automeow.accesswidener" : "automeow-26.3.accesswidener"
+def accessWidenerFile = ["26.1", "26.2"].contains(project.minecraft_version) ? "automeow.accesswidener"
+        : project.minecraft_version == "26.3" ? "automeow-26.3.accesswidener"
+        : "automeow-26.4.accesswidener"
 
 configurations {
     shadowModImpl
@@ -51,7 +53,7 @@ dependencies {
     compileOnly("me.owdding.meowdding-lib:meowdding-lib:${project.property('deps.meowdding-lib')}") {
         transitive = false
         capabilities {
-            requireCapability("me.owdding.meowdding-lib:meowdding-lib-${project.minecraft_version}")
+            requireCapability("me.owdding.meowdding-lib:meowdding-lib-${project.findProperty('deps.meowdding-lib_mc') ?: project.minecraft_version}")
         }
     }
     compileOnly "org.jetbrains.kotlin:kotlin-stdlib:${project.property('deps.kotlin_stdlib')}"
@@ -74,7 +76,7 @@ processResources {
                 "mc_version_range": project.mc_version_range,
                 "access_widener": accessWidenerFile
     }
-    exclude(["automeow.accesswidener", "automeow-26.3.accesswidener"] - accessWidenerFile)
+    exclude(["automeow.accesswidener", "automeow-26.3.accesswidener", "automeow-26.4.accesswidener"] - accessWidenerFile)
 }
 
 def targetJavaVersion = project.hasProperty("java_version") ? project.property("java_version").toString().toInteger() : 21
