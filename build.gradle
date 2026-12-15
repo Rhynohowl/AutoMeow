@@ -48,11 +48,11 @@ dependencies {
     compileOnly("com.teamresourceful.resourcefulconfig:resourcefulconfig-fabric-${project.minecraft_version}:${project.property('deps.resourceful_config')}") {
         transitive = false
     }
-    compileOnly("me.owdding.meowdding-lib:meowdding-lib:${project.property('deps.meowdding-lib')}") {
-        transitive = false
-        capabilities {
-            requireCapability("me.owdding.meowdding-lib:meowdding-lib-${project.minecraft_version}")
-        }
+    implementation("me.owdding:chroma:${project.property('deps.meowdding-chroma')}") {
+        capabilities { requireCapability("me.owdding:chroma-${project.minecraft_version}") }
+    }
+    include("me.owdding:chroma:${project.property('deps.meowdding-chroma')}") {
+        capabilities { requireCapability("me.owdding:chroma-${project.minecraft_version}") }
     }
     compileOnly "org.jetbrains.kotlin:kotlin-stdlib:${project.property('deps.kotlin_stdlib')}"
     shadowModImpl "org.notenoughupdates.moulconfig:modern-${project.minecraft_version}:${project.property('deps.moulconfig')}"

@@ -78,7 +78,6 @@ public final class ModConfig {
             ModState.setGradientColours(CONFIG.gradientColours);
             ModState.setGradientDirection(CONFIG.gradientDirection);
             ModState.setGradientSpeed(CONFIG.gradientSpeed);
-            ModState.GRADIENT_LOOP.set(CONFIG.gradientLoop);
             ModState.APPEND_FACE.set(CONFIG.appendFace);
             ModState.PLAY_SOUND.set(CONFIG.playSound);
             ModState.HEARTS_EFFECT.set(CONFIG.heartsEffect);
@@ -120,7 +119,6 @@ public final class ModConfig {
             CONFIG.gradientColours = new ArrayList<>(ModState.GRADIENT_COLOURS);
             CONFIG.gradientDirection = ModState.GRADIENT_DIRECTION;
             CONFIG.gradientSpeed = ModState.GRADIENT_SPEED;
-            CONFIG.gradientLoop = ModState.GRADIENT_LOOP.get();
             CONFIG.replyText = ModState.REPLY_TEXT;
             CONFIG.replyMode = ModState.REPLY_MODE;
             CONFIG.customReplies = new ArrayList<>(ModState.CUSTOM_REPLIES);
