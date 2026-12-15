@@ -106,7 +106,6 @@ public final class AutomeowConfigGui {
         badge.gradientColours = String.join(", ", colours);
         badge.gradientDirection = spaced(ModState.GRADIENT_DIRECTION);
         badge.gradientSpeed = ModState.GRADIENT_SPEED;
-        badge.gradientLoop = ModState.GRADIENT_LOOP.get();
 
         AutomeowConfig.CatFacts catFacts = config.catFacts;
         catFacts.party = ModState.CATFACT_PARTY.get();
@@ -160,7 +159,6 @@ public final class AutomeowConfigGui {
         if (colours.size() >= 2) ModState.setGradientColours(colours);
         ModState.setGradientDirection(badge.gradientDirection);
         ModState.setGradientSpeed(badge.gradientSpeed);
-        ModState.GRADIENT_LOOP.set(badge.gradientLoop);
 
         AutomeowConfig.CatFacts catFacts = config.catFacts;
         ModState.CATFACT_PARTY.set(catFacts.party);

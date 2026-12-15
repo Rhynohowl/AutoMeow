@@ -1,8 +1,9 @@
 package org.rhynohowl.automeow.client;
 
-import me.owdding.lib.rendering.text.PrideShader;
-import me.owdding.lib.rendering.text.TextShaderKt;
-import me.owdding.lib.rendering.text.builtin.GradientTextShader;
+import me.owdding.chroma.gradient.PrideShader;
+import me.owdding.chroma.gradient.TextShaderKt;
+import me.owdding.chroma.gradient.util.GradientDirection;
+import me.owdding.chroma.gradient.util.GradientShader;
 import net.minecraft.network.chat.Style;
 import java.util.ArrayList;
 import java.util.List;
@@ -23,10 +24,12 @@ public final class MeowddingShader {
         }
         if (colours.size() < 2) return style;
 
-        GradientTextShader shader = new GradientTextShader(
+        GradientShader shader = new GradientShader(
                 colours,
-                GradientTextShader.Direction.valueOf(ModState.GRADIENT_DIRECTION),
-                ModState.GRADIENT_SPEED
+                GradientDirection.valueOf(ModState.GRADIENT_DIRECTION),
+                ModState.GRADIENT_SPEED,
+                1f,
+                false
         );
         return TextShaderKt.withTextShader(style, shader);
     }
@@ -45,7 +48,6 @@ public final class MeowddingShader {
             Integer parsed = ChatUtil.parseHexColour(hex);
             if (parsed != null) colours.add(parsed);
         }
-        if (colours.size() >= 2 && ModState.GRADIENT_LOOP.get()) colours.add(colours.get(0));
         return colours;
     }
 }

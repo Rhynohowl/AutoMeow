@@ -36,28 +36,23 @@ public final class ChatUtil {
         Minecraft mc = Minecraft.getInstance();
         if (mc == null) return;
         mc.execute(() -> {
-            //? if <26.2 {
+            //~ if >= 26.2 'mc.getC' -> 'mc.gui.c'
             mc.getChatListener().handleSystemMessage(
                     badge().append(Component.literal("[DBG] " + msg).withStyle(ChatFormatting.DARK_GRAY)), false
             );
-            //?} else {
-            /*mc.gui.chatListener().handleSystemMessage(
-                    badge().append(Component.literal("[DBG] " + msg).withStyle(ChatFormatting.DARK_GRAY)), false
-            );*/
-            //?}
         });
     }
 
     // [AutoMeow] Prefix
     public static MutableComponent badge() {
-        boolean gradient = ModState.GRADIENT_WANTED.get() && MeowddingHelper.hasMeowdding();
+        boolean gradient = ModState.GRADIENT_WANTED.get();
         boolean chroma = !gradient && ModState.CHROMA_WANTED.get() && ChromaHelper.hasSkyhanni();
 
         MutableComponent name = Component.literal("AutoMeow")
                 .withStyle(s -> s.withBold(false)
                         .withColor(chroma ? ChromaHelper.getChromaTextColor() : TextColor.fromRgb(PASTEL_PINK)));
         if (gradient) {
-            name = name.withStyle(s -> MeowddingHelper.applyGradient(s));
+            name = name.withStyle(MeowddingShader::withGradient);
         }
 
         return Component.literal("[").withStyle(ChatFormatting.GRAY)

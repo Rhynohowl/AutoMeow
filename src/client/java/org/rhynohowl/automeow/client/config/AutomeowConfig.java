@@ -88,10 +88,6 @@ public final class AutomeowConfig extends Config {
         @ConfigOption(name = "Speed", desc = "How fast the gradient moves.")
         @ConfigEditorSlider(minValue = ModState.GRADIENT_SPEED_MIN, maxValue = ModState.GRADIENT_SPEED_MAX, minStep = 0.1f)
         public float gradientSpeed = ModState.DEFAULT_GRADIENT_SPEED;
-
-        @ConfigOption(name = "Seamless loop", desc = "Fades the last colour back into the first.\nPresets always loop.")
-        @ConfigEditorBoolean
-        public boolean gradientLoop = true;
     }
 
     public static final class CatFacts {

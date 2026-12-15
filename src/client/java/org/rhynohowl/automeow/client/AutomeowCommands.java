@@ -73,11 +73,6 @@ public final class AutomeowCommands {
                             }))
                             .then(literal("gradient")
                                     .executes(ctx -> {
-                                        if (!MeowddingHelper.hasMeowdding()) {
-                                            ctx.getSource().sendFeedback(ChatUtil.badge()
-                                                    .append(Component.literal("MeowddingLib not found").withStyle(ChatFormatting.RED)));
-                                            return 0;
-                                        }
                                         boolean newValue = !ModState.GRADIENT_WANTED.get();
                                         ModState.setBadgeStyle(newValue ? ModState.BADGE_GRADIENT : ModState.BADGE_DEFAULT);
                                         ModConfig.save();
@@ -87,11 +82,6 @@ public final class AutomeowCommands {
                                         return newValue ? 1 : 0;
                                     })
                                     .then(literal("on").executes(ctx -> {
-                                        if (!MeowddingHelper.hasMeowdding()) {
-                                            ctx.getSource().sendFeedback(ChatUtil.badge()
-                                                    .append(Component.literal("MeowddingLib not found").withStyle(ChatFormatting.RED)));
-                                            return 0;
-                                        }
                                         ModState.setBadgeStyle(ModState.BADGE_GRADIENT); ModConfig.save();
                                         ctx.getSource().sendFeedback(ChatUtil.badge().append(Component.literal("Gradient ON").withStyle(ChatFormatting.GREEN)));
                                         return 1;
@@ -208,7 +198,6 @@ public final class AutomeowCommands {
                                                     })
                                             )
                                     )
-                                    .then(toggle("loop", ModState.GRADIENT_LOOP, "Gradient Loop"))
                             )
                             .then(literal("debug").executes(ctx -> {
                                 boolean newValue = !ModState.DEBUG.get();

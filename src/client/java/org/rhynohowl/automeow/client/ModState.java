@@ -18,7 +18,6 @@ public final class ModState {
     public static volatile long QUIET_AFTER_SEND_MS = 3500;   // mute echoes after we send (and after you type meow)
     public static final AtomicBoolean CHROMA_WANTED = new AtomicBoolean(false); // user toggle for chroma
     public static final AtomicBoolean GRADIENT_WANTED = new AtomicBoolean(false);
-    public static final AtomicBoolean GRADIENT_LOOP = new AtomicBoolean(true);
     public static final List<String> DEFAULT_GRADIENT_COLOURS = List.of("FFCCE5", "FF99CC", "FF66B2", "CC0066", "99004C", "660033"); // OG fairy dye :3
     public static volatile List<String> GRADIENT_COLOURS = DEFAULT_GRADIENT_COLOURS;
     public static final List<String> GRADIENT_DIRECTIONS = List.of(
@@ -259,8 +258,8 @@ public final class ModState {
     public static List<String> badgeStyleOptions() {
         List<String> options = new ArrayList<>();
         options.add(BADGE_DEFAULT);
+        options.add(BADGE_GRADIENT);
         if (ChromaHelper.hasSkyhanni()) options.add(BADGE_CHROMA);
-        if (MeowddingHelper.hasMeowdding()) options.add(BADGE_GRADIENT);
         return options;
     }
 
@@ -282,7 +281,7 @@ public final class ModState {
     public static List<String> gradientPresetOptions() {
         List<String> options = new ArrayList<>();
         options.add(CUSTOM_GRADIENT_PRESET);
-        options.addAll(MeowddingHelper.presetNames());
+        options.addAll(MeowddingShader.presetNames());
         return options;
     }
 
